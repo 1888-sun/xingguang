@@ -1683,7 +1683,7 @@ async function boot() {
   updateLoader();
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
   const bgTexPromise = new Promise((resolve, reject) => {
-    texLoader.load('assets/bg.webp', t => { t.colorSpace = THREE.SRGBColorSpace; resolve(t); }, undefined, () => reject(new Error('背景图加载失败')));
+    texLoader.load('assets/bg.webp?v=2', t => { t.colorSpace = THREE.SRGBColorSpace; resolve(t); }, undefined, () => reject(new Error('背景图加载失败')));
   });
   const textures = await Promise.all(PHOTOS.map(p => new Promise((resolve, reject) => {
     texLoader.load(p.thumb, tex => {
