@@ -55,13 +55,8 @@ img{max-width:100%}
 ::selection{background:rgba(241,208,143,.3);color:#fffaf0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* ===== 舞台背景 ===== */
-.scene-bg{position:fixed;inset:0;z-index:0;background:
-  radial-gradient(ellipse 62% 70% at 54% 48%,rgba(150,72,40,.42) 0%,rgba(70,30,30,.22) 44%,transparent 74%),
-  radial-gradient(ellipse 48% 50% at 12% 20%,rgba(120,52,72,.22),transparent 70%),
-  radial-gradient(ellipse 70% 40% at 50% 106%,rgba(106,48,34,.46),transparent 72%),
-  linear-gradient(180deg,#0b060b 0%,#170d12 46%,#120a0d 100%)}
-.scene-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 38%,rgba(4,2,3,.58) 100%);pointer-events:none}
+/* ===== 舞台背景（光点树绘制在自选背景图之上） ===== */
+.scene-bg{position:fixed;inset:0;z-index:0;background:#0d0b14}
 #treeCanvas{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;touch-action:none;cursor:grab;opacity:0;transition:opacity 1.4s ease;outline:none}
 #treeCanvas.ready{opacity:1}
 #treeCanvas.dragging{cursor:grabbing!important}
@@ -89,6 +84,13 @@ img{max-width:100%}
 .nav-btn:hover{background:rgba(245,207,141,.16);border-color:rgba(245,207,141,.55);transform:translateY(-1px)}
 .nav-btn:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
 .nav-btn .badge{font-family:var(--display);font-size:12.5px;letter-spacing:0;color:var(--gold);min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:rgba(245,207,141,.16);display:inline-grid;place-items:center;line-height:1}
+
+/* ===== 背景色调切换 ===== */
+.tone-fab{position:fixed;z-index:26;right:clamp(18px,3vw,34px);bottom:calc(20px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:8px;padding:9px 14px 9px 12px;border-radius:99px;border:1px solid var(--gold-line);background:rgba(24,14,19,.55);color:var(--ink);font-family:var(--song);font-size:12px;letter-spacing:.12em;cursor:pointer;-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);transition:background .25s,border-color .25s,transform .25s;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.tone-fab:hover{background:rgba(245,207,141,.16);border-color:rgba(245,207,141,.55);transform:translateY(-1px)}
+.tone-fab:focus-visible{outline:1.5px solid var(--gold);outline-offset:3px}
+.tone-fab svg{width:14px;height:14px;color:var(--gold);flex:none}
+.tone-fab .tone-name{color:var(--gold-bright);letter-spacing:.08em}
 
 /* ===== 左侧文案 ===== */
 .stage-copy{position:fixed;z-index:20;left:clamp(28px,5.8vw,100px);top:50%;transform:translateY(-45%);max-width:min(31vw,430px);pointer-events:none;text-shadow:0 2px 24px rgba(0,0,0,.5)}
@@ -282,6 +284,7 @@ body.no-webgl .fallback{display:grid}
   .nav-btn{font-size:11px;letter-spacing:.08em;padding:6px 10px 6px 8px;gap:5px}
   .nav-btn svg{width:13px;height:13px}
   .nav-btn .badge{font-size:11.5px;min-width:15px;height:15px}
+  .tone-fab{right:16px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:11px;padding:8px 12px 8px 10px;gap:7px}
   .gb-head{padding:calc(20px + env(safe-area-inset-top)) 20px 12px}
   .gb-head h2{font-size:23px}
   .gb-wall{padding:18px 18px 26px}
@@ -352,7 +355,7 @@ body.no-webgl .fallback{display:grid}
     <span class="nav-note"><b>29</b> 帧影像</span>
     <button class="nav-btn gb-toggle" id="gbToggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="gbDrawer" aria-label="打开树下留言板">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7A2.5 2.5 0 0 1 17.5 16H11l-4.6 3.6a.5.5 0 0 1-.9-.4V16H6.5A2.5 2.5 0 0 1 4 13.5z"/><path d="M12 12.6c-1.6-1.15-2.9-2.1-2.9-3.55A1.55 1.55 0 0 1 12 8.1a1.55 1.55 0 0 1 2.9.95c0 1.45-1.3 2.4-2.9 3.55Z" fill="currentColor" stroke="none"/></svg>
-      <span>留言卡</span><span class="badge" id="gbCount">3</span>
+      <span>留言卡</span><span class="badge" id="gbCount">0</span>
     </button>
     <button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="切换落雪效果">
       <svg class="flake-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M12 5.2 9.4 3M12 5.2 14.6 3M12 18.8l-2.6 2.2M12 18.8l2.6 2.2"/></svg>
@@ -370,13 +373,11 @@ body.no-webgl .fallback{display:grid}
   <p class="copy-meta"><b>29</b> 帧影像<span class="sep" aria-hidden="true"></span>点击照片 · 放大珍藏<span class="sep" aria-hidden="true"></span>树下有留言卡</p>
 </section>
 
-<!-- ===== 底部提示 ===== -->
-<div class="interact-hint" aria-hidden="true">
-  <span class="live"><i></i>自动旋转中</span>
-  <span class="dot"></span>
-  <span class="desktop-hint">拖动旋转 · 滚轮缩放 · 点击照片放大 · 写张留言卡</span>
-  <span class="touch-hint">拖动旋转 · 双指缩放 · 轻点放大</span>
-</div>
+<!-- ===== 背景色调 ===== -->
+<button class="tone-fab" id="toneToggle" type="button" aria-label="切换背景色调" title="切换背景色调">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3.6 4.3 5.6 7.2 5.6 9.7a5.6 5.6 0 1 1-11.2 0C6.4 10.2 8.4 7.3 12 3Z"/></svg>
+  <span>色调</span><span class="tone-name" id="toneLabel">原图</span>
+</button>
 
 <!-- ===== 载入层 ===== -->
 <div class="loader" id="loader" role="status" aria-live="polite">
@@ -1001,15 +1002,9 @@ window.__PHOTOS__ = [{"thumb":"assets/photos/thumb/01.webp","full":"assets/photo
   const TOPIC = 'starlight/1888sun/gb-8r7vz77u2fv90umuk8vf5t7x5au9';
   const BROKER = 'wss://broker.hivemq.com:8884/mqtt';
   const MQTT_SRC = 'assets/vendor/mqtt.min.js';
-  const CACHE_KEY = 'sg_guestbook_v1';
+  const CACHE_KEY = 'sg_guestbook_v2';
   const NAME_MAX = 12, MSG_MAX = 120, MAX_CARDS = 120, MAX_PENDING = 30;
   const NAME_FALLBACK = '匿名旅人';
-  // 预置的三张暖心示例卡（云端首次初始化时写入）
-  const SEEDS = [
-    { i: 'seed-6a1c', n: '青梧', t: '愿今夜的星光，落在每一个认真生活的人肩上。', c: 0, d: 1798119000000 },
-    { i: 'seed-3f92', n: '小满', t: '山高路远，江湖再见。愿你今年所有的奔赴，都有回响。', c: 2, d: 1798114200000 },
-    { i: 'seed-8b47', n: '冬至', t: '把想说的话留在树下，风会替你念给星光听。', c: 3, d: 1798109100000 }
-  ];
 
   const el = {
     layer: $('#gbLayer'), scrim: $('#gbScrim'), toggle: $('#gbToggle'), close: $('#gbClose'),
@@ -1072,7 +1067,7 @@ window.__PHOTOS__ = [{"thumb":"assets/photos/thumb/01.webp","full":"assets/photo
   }
 
   function displayList() {
-    const base = cloud !== null ? cloud : (cachedCloud.length ? cachedCloud : SEEDS);
+    const base = cloud !== null ? cloud : cachedCloud;
     return mergeLists(base, pending);
   }
 
@@ -1199,11 +1194,11 @@ window.__PHOTOS__ = [{"thumb":"assets/photos/thumb/01.webp","full":"assets/photo
     }, 180);
   }
 
-  function seedOrPublishEmpty(c) {
+  function publishIfEmpty(c) {
     if (!connected || client !== c) return;
     if (cloud === null) {
-      cloud = SEEDS.slice();
-      cachedCloud = cloud;
+      cloud = [];
+      cachedCloud = [];
       saveCache();
       renderWall();
     }
@@ -1259,7 +1254,7 @@ window.__PHOTOS__ = [{"thumb":"assets/photos/thumb/01.webp","full":"assets/photo
         c.subscribe(TOPIC, { qos: 0 }, err => { if (err) fail(); });
         setTimeout(() => {
           if (gen !== connectGen || !connected || client !== c || closed) return;
-          if (!gotRetained) seedOrPublishEmpty(c);
+          if (!gotRetained) publishIfEmpty(c);
         }, 2400);
       });
       c.on('error', () => { /* close 事件统一处理 */ });
@@ -1339,7 +1334,6 @@ window.__PHOTOS__ = [{"thumb":"assets/photos/thumb/01.webp","full":"assets/photo
     }
     const msg = { i: uid(), n: name, t: text, c: color, d: Date.now() };
     const wasConnected = connected && !!client;
-    if (cloud === null && !cachedCloud.length) cachedCloud = SEEDS.slice();
     pending = [msg, ...pending.filter(p => p.i !== msg.i)].slice(0, MAX_PENDING);
     freshId = msg.i;
     clearTimeout(freshTimer);
@@ -1464,35 +1458,56 @@ async function boot() {
   let elevation = 0.022;
   const ELEV_MIN = -0.12, ELEV_MAX = 0.2;
 
-  /* ---------- 背景着色器 ---------- */
+  /* ---------- 背景：自选图片 + 色调切换 ---------- */
+  const TONES = [
+    { name: '原图', tint: [1, 1, 1], tintA: 0, bright: 1, sat: 1 },
+    { name: '暖调', tint: [1.0, 0.86, 0.7], tintA: 0.24, bright: 1.03, sat: 1.07 },
+    { name: '冷调', tint: [0.74, 0.84, 1.0], tintA: 0.22, bright: 0.97, sat: 0.9 },
+    { name: '夜色', tint: [0.86, 0.9, 1.1], tintA: 0.16, bright: 0.62, sat: 0.86 },
+    { name: '柔和', tint: [1, 1, 1], tintA: 0.06, bright: 1.06, sat: 0.8 }
+  ];
   const bgScene = new THREE.Scene();
   const bgCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const bgMat = new THREE.ShaderMaterial({
     depthTest: false, depthWrite: false,
-    uniforms: { uAspect: { value: 1 }, uTime: { value: 0 } },
+    uniforms: {
+      uAspect: { value: 1 }, uTexAspect: { value: 1.5 }, uTex: { value: null }, uTime: { value: 0 },
+      uTint: { value: new THREE.Color(1, 1, 1) }, uTintA: { value: 0 },
+      uBright: { value: 1 }, uSat: { value: 1 }
+    },
     vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 1.0, 1.0); }`,
     fragmentShader: `
       precision highp float;
       varying vec2 vUv;
-      uniform float uAspect;
-      uniform float uTime;
+      uniform float uAspect; uniform float uTexAspect; uniform sampler2D uTex;
+      uniform vec3 uTint; uniform float uTintA; uniform float uBright; uniform float uSat; uniform float uTime;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
       void main(){
-        vec2 p = vUv;
-        // 暖夜：深酒红的天幕 + 树后琥珀色的炉火微光
-        vec3 col = mix(vec3(0.030, 0.015, 0.022), vec3(0.070, 0.036, 0.040), smoothstep(0.0, 0.95, p.y));
-        vec2 q = vec2((p.x - 0.54) * uAspect, p.y - 0.47);
-        float breathe = 0.92 + 0.08 * sin(uTime * 0.6);
-        col += vec3(0.230, 0.108, 0.048) * breathe * exp(-dot(q, q) * 3.6);
-        vec2 q2 = vec2((p.x - 0.1) * uAspect, p.y - 0.88);
-        col += vec3(0.085, 0.032, 0.045) * exp(-dot(q2, q2) * 5.2);
-        vec2 q3 = vec2((p.x - 0.54) * uAspect, (p.y + 0.06) * 1.9);
-        col += vec3(0.150, 0.070, 0.032) * exp(-dot(q3, q3) * 6.0);
-        vec2 q4 = vec2((p.x - 0.93) * uAspect, p.y - 0.16);
-        col += vec3(0.050, 0.020, 0.018) * exp(-dot(q4, q4) * 8.0);
-        float vig = smoothstep(1.05, 0.3, length(vec2((p.x - 0.5) * uAspect, p.y - 0.5)));
-        col *= mix(0.5, 1.0, vig);
-        col += (hash(gl_FragCoord.xy) - 0.5) * 0.012;
+        vec2 uv = vUv;
+        // cover 适配：按视口比例居中铺满图片
+        vec2 s = vec2(1.0);
+        if (uAspect > uTexAspect) s.y = uTexAspect / uAspect;
+        else s.x = uAspect / uTexAspect;
+        vec2 tc = (uv - 0.5) * s + 0.5;
+        vec3 col = texture2D(uTex, tc).rgb;
+        // 饱和度
+        float luma = dot(col, vec3(0.2126, 0.7152, 0.0722));
+        col = mix(vec3(luma), col, uSat);
+        // 色调（相乘式滤镜）
+        col = mix(col, col * uTint, uTintA);
+        // 亮度 + 轻微呼吸
+        float breathe = 1.0 + 0.012 * sin(uTime * 0.5);
+        col *= uBright * breathe;
+        // 边缘压暗（暗角），帮助前景与文字阅读
+        float vig = smoothstep(1.3, 0.44, length(vec2((uv.x - 0.5) * uAspect, uv.y - 0.5)));
+        col *= mix(0.54, 1.0, vig);
+        // 左侧渐变压暗，给标题留出可读空间
+        col *= mix(0.64, 1.0, smoothstep(0.0, 0.46, uv.x));
+        // 顶部轻微压暗，给顶栏与手机标题留白
+        col *= mix(0.86, 1.0, smoothstep(0.0, 0.28, uv.y));
+        // 底部轻微压暗
+        col *= mix(0.88, 1.0, smoothstep(1.0, 0.82, uv.y));
+        col += (hash(gl_FragCoord.xy) - 0.5) * 0.006;
         gl_FragColor = vec4(col, 1.0);
       }`
   });
@@ -1500,6 +1515,22 @@ async function boot() {
   const bgQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat);
   bgQuad.frustumCulled = false;
   bgScene.add(bgQuad);
+
+  let toneIndex = 0;
+  try { toneIndex = Math.max(0, Math.min(TONES.length - 1, parseInt(localStorage.getItem('sg_bgtone_v1') || '0', 10) || 0)); } catch (e) { /* noop */ }
+  const toneToggle = document.getElementById('toneToggle');
+  const toneLabel = document.getElementById('toneLabel');
+  const applyTone = () => {
+    const T = TONES[toneIndex];
+    bgMat.uniforms.uTint.value.set(T.tint[0], T.tint[1], T.tint[2]);
+    bgMat.uniforms.uTintA.value = T.tintA;
+    bgMat.uniforms.uBright.value = T.bright;
+    bgMat.uniforms.uSat.value = T.sat;
+    if (toneLabel) toneLabel.textContent = T.name;
+    try { localStorage.setItem('sg_bgtone_v1', String(toneIndex)); } catch (e) { /* noop */ }
+  };
+  applyTone();
+  if (toneToggle) toneToggle.addEventListener('click', () => { toneIndex = (toneIndex + 1) % TONES.length; applyTone(); });
 
   /* ---------- 场景 / 环境反射 ---------- */
   const scene = new THREE.Scene();
@@ -1651,6 +1682,9 @@ async function boot() {
   };
   updateLoader();
   const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const bgTexPromise = new Promise((resolve, reject) => {
+    texLoader.load('assets/bg.webp', t => { t.colorSpace = THREE.SRGBColorSpace; resolve(t); }, undefined, () => reject(new Error('背景图加载失败')));
+  });
   const textures = await Promise.all(PHOTOS.map(p => new Promise((resolve, reject) => {
     texLoader.load(p.thumb, tex => {
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -1660,6 +1694,9 @@ async function boot() {
       resolve(tex);
     }, undefined, () => reject(new Error('无法加载缩略图 ' + p.thumb)));
   })));
+  const bgTex = await bgTexPromise;
+  bgMat.uniforms.uTex.value = bgTex;
+  bgMat.uniforms.uTexAspect.value = (bgTex.image && bgTex.image.width) ? (bgTex.image.width / bgTex.image.height) : 1.5;
 
   /* ---------- 圣诞树 ---------- */
   const tree = new THREE.Group();
